@@ -2,32 +2,32 @@ import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
-  runApp(const LavaMonsterApp());
+  runApp(const AlphaBotApp());
 }
 
-class LavaMonsterApp extends StatelessWidget {
-  const LavaMonsterApp({super.key});
+class AlphaBotApp extends StatelessWidget {
+  const AlphaBotApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Lava Monster Controller",
+      title: "ALPHA BOT",
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0D0D0D),
+        scaffoldBackgroundColor: const Color(0xFF070B14),
 
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFF9800),
+          seedColor: const Color(0xFF39FF14),
           brightness: Brightness.dark,
         ),
 
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF0D0D0D),
+          backgroundColor: Color(0xFF070B14),
           elevation: 0,
           centerTitle: true,
           titleTextStyle: TextStyle(
-            color: Color(0xFFFFD54F),
+            color: Color(0xFF39FF14),
             fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
@@ -35,7 +35,7 @@ class LavaMonsterApp extends StatelessWidget {
 
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFF9800),
+            backgroundColor: const Color(0xFF39FF14),
             foregroundColor: Colors.black,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15),

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
-import 'connect_screen.dart';
+import 'control_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => const ConnectScreen(),
+          builder: (_) => const ControlScreen(),
         ),
       );
     });
@@ -39,11 +39,11 @@ class _SplashScreenState extends State<SplashScreen> {
               width: 180,
               height: 180,
               decoration: BoxDecoration(
-                color: const Color(0xFFFF9800),
+                color: const Color(0xFF39FF14),
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFFF9800).withValues(alpha: 0.6),
+                    color: const Color(0xFF39FF14).withValues(alpha: 0.6),
                     blurRadius: 25,
                     spreadRadius: 8,
                   ),
@@ -59,9 +59,9 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 30),
 
             const Text(
-              "LAVA MONSTER",
+              "ALPHA BOT",
               style: TextStyle(
-                color: Colors.orange,
+                color: Color(0xFF39FF14),
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 2,
@@ -81,7 +81,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 60),
 
             const CircularProgressIndicator(
-              color: Colors.orange,
+              color: Color(0xFF00D4FF),
             ),
           ],
         ),

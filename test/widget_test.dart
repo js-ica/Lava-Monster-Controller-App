@@ -12,9 +12,30 @@ import 'package:lava_monster_controller/main.dart';
 void main() {
   testWidgets('App launches smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const LavaMonsterApp());
+    await tester.pumpWidget(const AlphaBotApp());
 
-    // Verify that the app launches with splash screen
-    expect(find.text('LAVA MONSTER'), findsOneWidget);
+    // Verify the splash appears, then advance past it to the controller.
+    expect(find.text('ALPHA BOT'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+
+    expect(find.text('MOVEMENT'), findsOneWidget);
+    expect(find.text('SERVO CONTROL'), findsOneWidget);
+    expect(find.text('BLUETOOTH'), findsOneWidget);
+    expect(find.text('NOT CONNECTED'), findsOneWidget);
+    expect(find.text('LEFT ARM'), findsNothing);
+    expect(find.text('RIGHT ARM'), findsNothing);
+    expect(find.text('LEFT LEG'), findsNothing);
+    expect(find.text('RIGHT LEG'), findsNothing);
+    expect(find.text('UP'), findsNWidgets(2));
+    expect(find.text('DOWN'), findsNWidgets(2));
+    expect(
+      tester.getCenter(find.text('MOVEMENT')).dx,
+      lessThan(tester.getCenter(find.text('SERVO CONTROL')).dx),
+    );
+
+    await tester.tap(find.text('UP').first);
+    await tester.pump();
+    expect(find.text('FORWARD SELECTED'), findsOneWidget);
   });
 }

@@ -1,11 +1,11 @@
 {
-    "name": "lava_monster_controller",
-    "short_name": "lava_monster_controller",
+    "name": "ALPHA BOT",
+    "short_name": "ALPHA BOT",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "A mobile controller for Alpha Bot.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
