@@ -17,12 +17,27 @@ void main() {
     // Verify the splash appears, then advance past it to the controller.
     expect(find.text('ALPHA BOT'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
 
+    expect(find.text('Device connection'), findsOneWidget);
+    expect(find.text('ROBOT_CONTROL'), findsOneWidget);
+    expect(find.text('Bluetooth'), findsOneWidget);
+    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.text('NOT CONNECTED'), findsOneWidget);
+
+    await tester.tap(find.text('SIMULATE CONNECTION'));
+    await tester.pump();
+    expect(find.text('CONNECTING'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(find.text('CONNECTED'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('OPEN CONTROLLER'));
+    await tester.pump();
+    await tester.tap(find.text('OPEN CONTROLLER'));
+    await tester.pumpAndSettle();
     expect(find.text('MOVEMENT'), findsOneWidget);
     expect(find.text('SERVO CONTROL'), findsOneWidget);
-    expect(find.text('BLUETOOTH'), findsOneWidget);
-    expect(find.text('NOT CONNECTED'), findsOneWidget);
+    expect(find.text('CONNECTIONS'), findsOneWidget);
     expect(find.text('LEFT ARM'), findsNothing);
     expect(find.text('RIGHT ARM'), findsNothing);
     expect(find.text('LEFT LEG'), findsNothing);

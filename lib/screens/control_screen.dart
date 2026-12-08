@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'connect_screen.dart';
+
 const _background = Color(0xFF080C12);
 const _surface = Color(0xFF111923);
 const _surfaceRaised = Color(0xFF18232E);
@@ -131,51 +133,33 @@ class _ControlScreenState extends State<ControlScreen> {
             ],
           ),
         ),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: isCompact ? 10 : 14,
-            vertical: isCompact ? 8 : 10,
-          ),
-          decoration: BoxDecoration(
-            color: _surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _border),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.bluetooth_disabled,
-                color: _electricBlue,
-                size: 18,
+        OutlinedButton.icon(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ConnectScreen(),
               ),
-              const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'BLUETOOTH',
-                    style: TextStyle(
-                      color: _mutedText,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'NOT CONNECTED',
-                    style: TextStyle(
-                      color: _electricBlue.withValues(alpha: 0.9),
-                      fontSize: isCompact ? 9 : 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            );
+          },
+          style: OutlinedButton.styleFrom(
+            foregroundColor: _electricBlue,
+            side: const BorderSide(color: _border),
+            padding: EdgeInsets.symmetric(
+              horizontal: isCompact ? 10 : 14,
+              vertical: isCompact ? 8 : 10,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          icon: const Icon(Icons.wifi_rounded, size: 18),
+          label: Text(
+            isCompact ? 'CONNECTION' : 'CONNECTIONS',
+            style: const TextStyle(
+              fontSize: 9,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
       ],
